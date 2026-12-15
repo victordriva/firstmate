@@ -1,0 +1,6 @@
+=== Adversarial scenario: an ordinary session whose prompt literally contains the words 'serve' and '--service' must keep its lock, not be misread as the shared service ===
+lock acquired: harness pid 880
+exit=0
+--- home/state/.lock contents (expected: 880, the prompting session itself) ---
+880
+

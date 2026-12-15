@@ -1,0 +1,13 @@
+=== Scenario A: opencode --standalone (healthy) - lock should succeed, anchored on the server pid 840 ===
+lock acquired: harness pid 840
+exit=0
+--- home-a/state/.lock contents (expected: 840, the server pid) ---
+840
+
+
+=== Scenario B: opencode serve --service (shared service) - lock must be refused, diagnostic naming the cause ===
+error: this session runs under OpenCode's shared background service, which hosts every attached session and is never one; start the OpenCode TUI as `opencode --standalone`; operate read-only until resolved
+exit=1
+--- home-b/state/.lock present? ---
+"/tmp/fm-oc2-manual.SuniQi/home-b/state/.lock": No such file or directory (os error 2)
+(no lock file written - correct)
